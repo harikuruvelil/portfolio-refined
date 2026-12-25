@@ -10,38 +10,58 @@
   <meta property="og:title" content="Harigovind Kuruvelil, electrical engineering graduate">
   <meta property="og:description" content="Electrical engineering graduate from Western University. Projects in power electronics, embedded systems, power systems, and real-time audio software.">
   <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-refined/">
-  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-pedals.jpg">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-player.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/pedal.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/disc.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="rig.js?v=5" defer></script>
-  <script src="main.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="player.js?v=6" defer></script>
+  <script src="main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav"><nav aria-label="Main">
     <a class="me" href="#top">Hari Kuruvelil</a>
-    <a class="mini" href="#board" aria-label="All six projects"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></a>
+    <button class="spin" type="button" data-play aria-pressed="false" aria-label="Music"><i></i><span data-word>Play</span></button>
     <span class="links"><a class="opt" href="#about">About</a><a class="opt" href="#contact">Contact</a><a href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></span>
   </nav></header>
 
   <main id="main">
     <section class="hero" id="top">
-      <h1>Harigovind <span>Kuruvelil</span></h1>
-      <div class="intro">
+      <div class="top">
+        <h1>Harigovind <span>Kuruvelil</span></h1>
         <p>Electrical engineering graduate, Western University. Available to start now.</p>
         <p class="acts"><a class="btn" href="mailto:harigovind_31@yahoo.com">Email me</a><a class="btn line" href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></p>
+        <p class="hint">Press play, then scroll to take it apart.<span> Each piece opens the project it belongs to.</span></p>
       </div>
-      <p class="hint">Stomp a pedal to see that project.</p>
-      <ol class="board" id="board"><li style="--i:0"><a href="#hybrid-vr-audio"><span class="pedal"><img src="assets/pedal-1.webp" width="960" height="1440" alt="Spatial audio engine" draggable="false"><i class="led"></i></span></a></li><li style="--i:1"><a href="#spot-welder-power-supply"><span class="pedal"><img src="assets/pedal-2.webp" width="960" height="1440" alt="Spot welder supply" draggable="false"><i class="led"></i></span></a></li><li style="--i:2"><a href="#bldc-motor"><span class="pedal"><img src="assets/pedal-3.webp" width="960" height="1440" alt="Brushless motor" draggable="false"><i class="led"></i></span></a></li><li style="--i:3"><a href="#power-flow"><span class="pedal"><img src="assets/pedal-4.webp" width="960" height="1440" alt="Power flow" draggable="false"><i class="led"></i></span></a></li><li style="--i:4"><a href="#tof-tracking"><span class="pedal"><img src="assets/pedal-5.webp" width="960" height="1440" alt="Ball tracking" draggable="false"><i class="led"></i></span></a></li><li style="--i:5"><a href="#multi-sensor-monitoring"><span class="pedal"><img src="assets/pedal-6.webp" width="960" height="1440" alt="Sensor boards" draggable="false"><i class="led"></i></span></a></li></ol>
+      <div class="deck" id="player">
+        <div class="lay l-lid" style="z-index:10" data-c="-0.550"><span class="bit" style="--x:-1.2325;--y:-1.2109;--w:2.4650;--h:1.3225"><img src="assets/cd-lid.webp" width="986" height="529" alt="" draggable="false"></span></div>
+        <i class="gap" style="--g:0.503"></i>
+        <div class="lay l-disc" style="z-index:9" data-c="-0.491"><span class="bit platter" style="--x:-1.0000;--y:-0.9910;--w:2.0000;--h:1.0000"><img src="assets/disc.webp" width="1000" height="1000" alt="" draggable="false"><img class="print" src="assets/disc-print.webp" width="1000" height="1000" alt="" draggable="false"></span></div>
+        <i class="gap" style="--g:0.502"></i>
+        <div class="lay l-case" style="z-index:8" data-c="-0.294"><span class="bit" style="--x:-1.2575;--y:-1.1128;--w:2.5150;--h:1.6375"><img src="assets/cd-case.webp" width="1006" height="655" alt="" draggable="false"><span class="lcd" style="left:14.61%;top:75.82%;width:34.19%;height:6.11%" aria-hidden="true">PRESS PLAY</span><button class="go-play" type="button" data-play aria-pressed="false" aria-label="Play the music" style="left:79.13%;top:69.94%;width:12.52%;height:13.13%"><img src="assets/cd-cap.webp" width="126" height="86" alt="" draggable="false"></button></span></div>
+        <i class="gap" style="--g:0.909"></i>
+        <div class="lay l-lens" style="z-index:7" data-c="0.023"><a class="bit" href="#tof-tracking" style="--x:-0.8075;--y:-0.2241;--w:1.6150;--h:0.4950"><img src="assets/cd-lens.webp" width="646" height="198" alt="" draggable="false"><span class="tag"><strong>Ball tracking</strong>Laser lens</span></a></div>
+        <i class="gap" style="--g:1.227"></i>
+        <div class="lay l-motor" style="z-index:6" data-c="-0.328"><a class="bit" href="#bldc-motor" style="--x:-0.4575;--y:-0.7358;--w:0.9150;--h:0.8150"><img src="assets/cd-motor.webp" width="366" height="326" alt="" draggable="false"><span class="tag"><strong>Brushless motor</strong>Disc motor</span></a></div>
+        <i class="gap" style="--g:0.563"></i>
+        <div class="lay l-amp" style="z-index:5" data-c="0.006"><a class="bit" href="#spot-welder-power-supply" style="--x:0.0425;--y:-0.2641;--w:1.0150;--h:0.5400"><img src="assets/cd-amp.webp" width="406" height="216" alt="" draggable="false"><span class="tag"><strong>Spot welder supply</strong>Amplifier</span></a></div>
+        <i class="gap" style="--g:1.203"></i>
+        <div class="lay l-board" style="z-index:4" data-c="-0.105"><a class="bit" href="#multi-sensor-monitoring" style="--x:-1.0575;--y:-0.7066;--w:2.1150;--h:1.2025"><img src="assets/cd-board.webp" width="846" height="481" alt="" draggable="false"><span class="tag"><strong>Sensor boards</strong>Circuit board</span></a></div>
+        <i class="gap" style="--g:1.657"></i>
+        <div class="lay l-power" style="z-index:3" data-c="-0.568"><a class="bit" href="#power-flow" style="--x:-0.7175;--y:-0.9408;--w:1.4350;--h:0.7450"><img src="assets/cd-power.webp" width="574" height="298" alt="" draggable="false"><span class="tag"><strong>Power flow</strong>Power supply</span></a></div>
+        <i class="gap" style="--g:0.060"></i>
+        <div class="lay l-jack" style="z-index:2" data-c="0.320"><a class="bit" href="#hybrid-vr-audio" style="--x:-1.0175;--y:-0.0358;--w:0.5350;--h:0.7125"><img src="assets/cd-jack.webp" width="214" height="285" alt="" draggable="false"><span class="tag"><strong>Spatial audio engine</strong>Headphone jack</span></a></div>
+        <i class="gap" style="--g:1.672"></i>
+        <div class="lay l-shell" style="z-index:1" data-c="-0.101"><span class="bit" style="--x:-1.2575;--y:-0.9350;--w:2.6300;--h:1.6675"><img src="assets/cd-shell.webp" width="1052" height="667" alt="" draggable="false"></span></div>
+      </div>
     </section>
     <div class="bands">
-      <div class="patch" data-wave="guitar" aria-hidden="true"></div>
       <section class="band b1" id="hybrid-vr-audio" aria-labelledby="t1">
         <h2 id="t1"><a href="projects/hybrid-vr-audio.html">Hybrid VR spatial audio engine</a></h2>
+        <p class="role"><span class="unit u-jack"><img src="assets/part-jack.webp" width="504" height="583" alt="" loading=lazy draggable="false"></span><span>In the player, this is the headphone jack, where the sound reaches your ears.</span></p>
         <div class="toy-wrap"><div class="toy" data-toy="wall"></div><p class="fine">Levels use the textbook Kurze-Anderson barrier formula. Our engine uses a cheaper geometric version of the same idea.</p></div>
         <div class="say"><p class="meta">Capstone, team of two, 2025–2026</p><p>Sound in VR that behaves properly around doors and walls. I trained and evaluated the model that refines early room reflections, wrote C++ runtime code in Unreal Engine 5 that reacts to scene geometry and listener position, and moved inference onto a worker thread so it couldn’t stall the audio callback.</p><dl class="figs">
                   <div><dt>mean standalone inference, TensorRT FP16</dt><dd>0.413 ms</dd></div>
@@ -51,52 +71,51 @@
           <a class="go" href="projects/hybrid-vr-audio.html">Read the project</a>
           <div class="pic"><video data-loop muted loop playsinline preload="none" width="1280" height="528" poster="assets/loops/capstone-loop.jpg" aria-label="Clip of the VR test level"><source src="assets/loops/capstone-loop.mp4" type="video/mp4"></video></div></div>
       </section>
-      <div class="patch" data-wave="low" aria-hidden="true"></div>
       <section class="band b2" id="spot-welder-power-supply" aria-labelledby="t2">
         <h2 id="t2"><a href="projects/spot-welder-power-supply.html">Spot welder power supply</a></h2>
+        <p class="role"><span class="unit u-amp"><img src="assets/part-amp.webp" width="595" height="311" alt="" loading=lazy draggable="false"></span><span>In the player, this is the amplifier. Class D amps switch MOSFETs with PWM, the way this supply does.</span></p>
         <div class="toy-wrap"><div class="toy" data-toy="deadtime"></div><p class="fine">Timing and sparks here are illustrative, not our measurements.</p></div>
         <div class="say"><p class="meta">Power electronics, team, 2025</p><p>An Arduino-controlled supply that switches high- and low-side MOSFETs through an IR2011 gate driver. I traced the switching and bootstrap faults with a scope and multimeter and found a supply-routing error in the gate-driver circuit. We then adjusted dead time and gate resistance and corrected the PWM timing.</p>
           <a class="go" href="projects/spot-welder-power-supply.html">Read the project</a>
           <div class="pic"><img src="assets/img/scope.webp" width="1800" height="1350" alt="Oscilloscope showing the two gate-driver outputs as yellow and blue pulse trains" loading="lazy"></div></div>
       </section>
-      <div class="patch" data-wave="gate" aria-hidden="true"></div>
       <section class="band b3" id="bldc-motor" aria-labelledby="t3">
         <h2 id="t3"><a href="projects/bldc-motor.html">Radial-flux BLDC motor</a></h2>
+        <p class="role"><span class="unit u-motor"><img src="assets/part-motor.webp" width="676" height="523" alt="" loading=lazy draggable="false"></span><span>In the player, this is the motor that spins the disc.</span></p>
         <div class="toy-wrap"><div class="toy" data-toy="motor"></div><p class="fine">Drawn to our 9-slot, 12-pole layout. The speeds are for show.</p></div>
         <div class="say"><p class="meta">Electric machines, team, 2024</p><p>A three-phase, 9-slot/12-pole outrunner. I did the winding layout and material selection, wound and assembled the stator, and tracked down a continuity fault and a rotor-alignment problem. The prototype ran at high RPM during testing.</p>
           <a class="go" href="projects/bldc-motor.html">Read the project</a>
           <div class="pic"><img src="assets/img/rotor.webp" width="1200" height="1600" alt="Hand holding the 3D-printed rotor with magnets around its inside edge" loading="lazy"></div></div>
       </section>
-      <div class="patch" data-wave="phase" aria-hidden="true"></div>
       <section class="band b4" id="power-flow" aria-labelledby="t4">
         <h2 id="t4"><a href="projects/power-flow.html">Power flow and voltage stability</a></h2>
+        <p class="role"><span class="unit u-power"><img src="assets/part-power.webp" width="726" height="363" alt="" loading=lazy draggable="false"></span><span>In the player, this is the power supply.</span></p>
         <div class="toy-wrap"><div class="toy" data-toy="line"></div><p class="fine">Real solved PowerWorld cases. The sag is exaggerated so you can see it.</p></div>
         <div class="say"><p class="meta">Power systems lab, 2025</p><p>A PowerWorld model of a generator feeding an infinite bus over a 400&nbsp;kV line, stepped from 100 to 700&nbsp;MW. By the last step, losses were about 33&nbsp;MW and the generator had gone from absorbing 50&nbsp;Mvar to supplying 208&nbsp;Mvar.</p>
           <a class="go" href="projects/power-flow.html">Read the project</a>
           </div>
       </section>
-      <div class="patch" data-wave="mains" aria-hidden="true"></div>
       <section class="band b5" id="tof-tracking" aria-labelledby="t5">
         <h2 id="t5"><a href="projects/tof-tracking.html">Time-of-flight ball tracking</a></h2>
+        <p class="role"><span class="unit u-lens"><img src="assets/part-lens.webp" width="735" height="218" alt="" loading=lazy draggable="false"></span><span>In the player, this is the lens. Feedback keeps it focused on the disc, the way this loop holds the ball.</span></p>
         <div class="toy-wrap"><div class="toy" data-toy="ball"></div><p class="fine">A simulation, not logged data from the lab.</p></div>
         <div class="say"><p class="meta">Real-time embedded systems, 2026</p><p>Closed-loop height control for a ball in a tube, on an Arduino Due running uC/OS-II. A time-of-flight sensor measures the ball and a PID loop drives the fan with PWM. I raised the update rate from 5 to 20&nbsp;Hz and tuned the PID gains.</p>
           <a class="go" href="projects/tof-tracking.html">Read the project</a>
           <div class="pic"><img src="assets/img/tof.webp" width="1800" height="1350" alt="Controller board with a blue LCD showing setpoint, distance, and duty cycle" loading="lazy"></div></div>
       </section>
-      <div class="patch" data-wave="ring" aria-hidden="true"></div>
       <section class="band b6" id="multi-sensor-monitoring" aria-labelledby="t6">
         <h2 id="t6"><a href="projects/multi-sensor-monitoring.html">Multi-sensor monitoring</a></h2>
+        <p class="role"><span class="unit u-board"><img src="assets/part-board.webp" width="653" height="368" alt="" loading=lazy draggable="false"></span><span>In the player, this is the circuit board behind the display.</span></p>
         <div class="toy-wrap"><div class="toy" data-toy="wires"></div></div>
         <div class="say"><p class="meta">Two course projects, 2024–2025</p><p>An Arduino home monitor and a Cyclone V SoC system. The home monitor runs on a single-layer PCB designed in EAGLE, with RFID, environmental and gas sensors, a servo, and voice playback. I fixed grounding and pin-mapping problems on the PCB.</p>
           <a class="go" href="projects/multi-sensor-monitoring.html">Read the project</a>
           <div class="pic"><img src="assets/img/pcb-crop.webp" width="705" height="549" alt="Copper-coloured single-layer PCB with red and black jumper wires" loading="lazy"></div></div>
       </section>
-      <div class="patch" data-wave="bits" data-to="edge" aria-hidden="true"></div>
     </div>
 
     <section class="about" id="about" aria-label="About me">
       <p class="lead">I’m Hari. Music is what got me into electrical engineering. I wanted to understand the math that describes sound, and that turned into a love of signal processing. That artistic side still shapes how I work, in audio and well beyond it.</p>
-      <div class="play" data-toy="strings"></div>
+      <div class="mix" data-toy="mixer"></div>
       <figure><img src="assets/img/showcase.webp" width="2000" height="1308" alt="The two team members in suits beside the capstone demo: a desk with monitors, studio speakers, a VR headset, and a PC" loading="lazy"><figcaption>My capstone partner and me with the final demo at the capstone showcase, April 2026.</figcaption></figure>
       <div class="more"><p>Coming at the math from that side has been behind my best work, in my own projects and in my capstone, a real-time spatial audio engine for VR. It has spread well past audio since: most of my other projects ended up on a lab bench, from a motor I wound to a high-current MOSFET supply and an RTOS control loop.</p>
             <p>I’m looking for entry-level roles in power systems, embedded systems, IT, or software.</p>
@@ -107,7 +126,6 @@
     <section class="rows" id="experience" aria-labelledby="xp"><h2 id="xp">Experience</h2><div><article><h3>Student Border Services Officer</h3><p class="meta">Canada Border Services Agency, Mississauga<br>May 2023 – present</p><p>I conduct inspections, review travel and immigration documents, and use government systems to process travellers and flag cases that need further examination. The work depends on accurate records, careful handling of sensitive information, and clear reporting to senior officers and partner agencies.</p></article><article><h3>BESc, Electrical Engineering</h3><p class="meta">Western University, London, Ontario<br>Sept 2021 – Dec 2026</p><p>Relevant courses: real-time embedded systems, microprocessors, power electronics, electric machines, control systems, communication electronics, signal processing, and VLSI.</p></article></div></section>
   </main>
 
-  <div class="patch" data-wave="guitar" data-from="edge" aria-hidden="true"></div>
   <section class="contact" id="contact" aria-labelledby="ct">
     <div class="speaker" aria-hidden="true"></div>
     <div class="panel"><h2 id="ct">Say hi</h2>
