@@ -58,7 +58,7 @@
     };
     document.addEventListener('visibilitychange', () => { if (document.hidden) set(false); });
     return {
-      can: !!AC, get on() { return on; }, toggle: () => set(!on), watch(f) { fans.push(f); f(on); },
+      can: !!AC, get on() { return on; }, get ready() { return !!kit; }, toggle: () => set(!on), watch(f) { fans.push(f); f(on); },
       bend(who, f) { if (f) fx.set(who, f); else if (!fx.delete(who)) return; apply(f && f.tau); },
       vol(i, v) { if (v !== undefined) { vol[i] = v; if (kit) kit.fader[i].gain.setTargetAtTime(v * v, ctx.currentTime, 0.02); } return vol[i]; },
       stem: i => on && kit ? level(kit.meter[i]) : 0, low: () => on && kit ? level(kit.low) : 0, speed: () => now, clock(dt) { if (on && kit) time += dt * now; return time; }
@@ -298,7 +298,7 @@
     const lays = [...deck.querySelectorAll('.lay')], base = lays[lays.length - 1], lcd = deck.querySelector('.lcd'), disc = spinner([deck.querySelector('.print')]); let v = 0;
     const mark = () => { const line = base.getBoundingClientRect().top, u = base.firstElementChild.offsetWidth / 2.63; lays.forEach(l => l.classList.toggle('out', line - l.getBoundingClientRect().top > u * (1.02 + +l.dataset.c))); }; // a part gets its name once it is clear of the case
     addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', mark); new ResizeObserver(mark).observe(deck);
-    const lit = () => { const t = Math.floor(music.clock(0)); say(lcd, music.on ? `PLAY  ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}` : music.can ? 'PRESS PLAY' : 'HELLO'); }; music.watch(lit);
+    const lit = () => { const t = Math.floor(music.clock(0)); say(lcd, music.on && !music.ready ? 'LOADING' : music.on ? `PLAY  ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}` : music.can ? 'PRESS PLAY' : 'HELLO'); }; music.watch(lit);
     whileSeen(deck, dt => { music.clock(dt); if (music.on) lit(); if (still) return; const g = music.on ? 0.55 * clamp(music.speed(), 0, 2) : 0.1; if (Math.abs(g - v) > 0.002) { v = toward(v, g, dt, 0.5); if (Math.abs(g - v) <= 0.002) v = g; disc.step(dt, v); } else disc.cruise(); });
   }
   const badge = document.querySelector('.spin i');
