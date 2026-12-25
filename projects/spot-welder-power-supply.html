@@ -1,36 +1,41 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bcd7ee">
   <title>Spot welder power supply | Harigovind Kuruvelil</title>
   <meta name="description" content="A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Spot welder power supply | Harigovind Kuruvelil">
   <meta property="og:description" content="A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.">
   <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-refined/projects/spot-welder-power-supply.html">
-  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-filings.jpg">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-pedals.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/pedal.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../filings.js" defer></script>
-  <script src="../main.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../rig.js?v=5" defer></script>
+  <script src="../main.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav"><nav aria-label="Main"><a class="me" href="../index.html#top">Hari Kuruvelil</a><a href="../index.html#work">Work</a><a class="opt" href="../index.html#about">About</a><a class="opt" href="../index.html#contact">Contact</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></nav></header>
+  <header class="nav"><nav aria-label="Main">
+    <a class="me" href="../index.html#top">Hari Kuruvelil</a>
+    <a class="mini" href="../index.html#board" aria-label="All six projects"><i class="b1"></i><i class="b2 on"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></a>
+    <span class="links"><a class="opt" href="../index.html#about">About</a><a class="opt" href="../index.html#contact">Contact</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></span>
+  </nav></header>
 
   <main id="main">
-    <header class="p-head" data-theme="dark"><div class="name"><h1>Spot welder power supply</h1><p class="p-lead">A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.</p></div><div class="play" data-fig="weld"><div class="stage"></div><div class="ctl"></div><p class="fine">Timing here is illustrative, not our measurements.</p></div><dl class="facts">
+    <header class="p-head b2"><h1>Spot welder power supply</h1><span class="pedal"><img src="../assets/pedal-2.webp" width="960" height="1440" alt="" draggable="false"><i class="led"></i></span><p class="p-lead">A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.</p><dl class="facts">
             <div><dt>When</dt><dd>Jan – May 2025</dd></div>
             <div><dt>Team</dt><dd>Course team project</dd></div>
             <div><dt>My part</dt><dd>Bench debugging of the gate driver, bootstrap supply, and switching</dd></div>
             <div><dt>Tools</dt><dd>Arduino, IR2011 gate driver, MOSFETs, op-amps, oscilloscope</dd></div>
           </dl></header>
-    <div class="paper" data-theme="light"><div class="wrap">
+    <div class="paper" style="--acc:#c93a1c"><div class="wrap">
       <figure class="p-hero sheet"><a class="full" href="../assets/spot-welder-schematic.png" title="Open full size"><img src="../assets/img/schematic.webp" width="1800" height="1142" alt="Circuit diagram with the Arduino, IR2011 gate driver, high-side and low-side MOSFETs, and op-amp sensing stages"></a><figcaption>The circuit: Arduino control, gate driver, MOSFETs, and sensing. Tap or click to open full size.</figcaption></figure>
       <div class="p-body">
         <article class="prose">
@@ -48,8 +53,9 @@
       </div>
     </div>
     </div>
-    <a class="next" data-theme="dark" href="bldc-motor.html"><span>Next project</span><strong>Radial-flux BLDC motor</strong></a>
+    <div class="patch" data-wave="gate" aria-hidden="true"></div>
+    <a class="next b3" href="bldc-motor.html"><span>Next project</span><strong>Radial-flux BLDC motor</strong><span class="pedal"><img src="../assets/pedal-3.webp" width="960" height="1440" alt="" loading=lazy draggable="false"><i class="led"></i></span></a>
   </main>
-  <footer class="foot"><a href="../index.html#work">All six projects</a><a href="mailto:harigovind_31@yahoo.com">Email me</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a></footer>
+  <footer class="foot"><a href="../index.html#board">All six projects</a><a href="mailto:harigovind_31@yahoo.com">Email me</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a></footer>
 </body>
 </html>

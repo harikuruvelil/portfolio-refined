@@ -25,11 +25,11 @@
     const L = 38, R = W - 14, T = 10, B = H - 24;
     const x = k => L + k * (R - L) / 6, y = v => T + (c.hi - v) / (c.hi - c.lo) * (B - T);
     svg.innerHTML =
-      c.ticks.map(t => `<line x1="${L}" x2="${R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === c.base ? '#8b9099' : '#dcdfe4'}"/><text x="${L - 8}" y="${y(t) + 4.5}" text-anchor="end">${c.tick(t)}</text>`).join('') +
+      c.ticks.map(t => `<line x1="${L}" x2="${R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === c.base ? '#7f8da0' : '#d5dde6'}"/><text x="${L - 8}" y="${y(t) + 4.5}" text-anchor="end">${c.tick(t)}</text>`).join('') +
       [0, 3, 6].map(k => `<text x="${x(k)}" y="${H - 4}" text-anchor="${k === 6 ? 'end' : k ? 'middle' : 'start'}">${D[k][0]}${k === 6 ? ' MW' : ''}</text>`).join('') +
-      `<line x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${B}" stroke="#3159f5" stroke-opacity=".35"/>` +
-      `<polyline points="${D.map((d, k) => x(k) + ',' + y(d[c.col])).join(' ')}" fill="none" stroke="#3159f5" stroke-width="2" stroke-linejoin="round"/>` +
-      D.map((d, k) => `<circle cx="${x(k)}" cy="${y(d[c.col])}" r="${k === at ? 7 : 4}" fill="${k === at ? '#e0a400' : '#3159f5'}" stroke="#fff" stroke-width="2"/>`).join('');
+      `<line x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${B}" stroke="#0f7a5a" stroke-opacity=".35"/>` +
+      `<polyline points="${D.map((d, k) => x(k) + ',' + y(d[c.col])).join(' ')}" fill="none" stroke="#0f7a5a" stroke-width="2" stroke-linejoin="round"/>` +
+      D.map((d, k) => `<circle cx="${x(k)}" cy="${y(d[c.col])}" r="${k === at ? 7 : 4}" fill="${k === at ? '#e58a00' : '#0f7a5a'}" stroke="#fff" stroke-width="2"/>`).join('');
     $('val' + i).textContent = c.show(D[at][c.col]);
     svg.onpointermove = svg.onpointerdown = e => {
       const k = Math.max(0, Math.min(6, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (R - L) * 6)));

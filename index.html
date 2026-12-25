@@ -3,75 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bcd7ee">
   <title>Harigovind Kuruvelil, electrical engineering graduate</title>
   <meta name="description" content="Electrical engineering graduate from Western University. Projects in power electronics, embedded systems, power systems, and real-time audio software.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Harigovind Kuruvelil, electrical engineering graduate">
   <meta property="og:description" content="Electrical engineering graduate from Western University. Projects in power electronics, embedded systems, power systems, and real-time audio software.">
   <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-refined/">
-  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-filings.jpg">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-pedals.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/pedal.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script src="filings.js" defer></script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="rig.js?v=5" defer></script>
+  <script src="main.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav"><nav aria-label="Main"><a class="me" href="#top">Hari Kuruvelil</a><a href="#work">Work</a><a class="opt" href="#about">About</a><a class="opt" href="#contact">Contact</a><a href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></nav></header>
+  <header class="nav"><nav aria-label="Main">
+    <a class="me" href="#top">Hari Kuruvelil</a>
+    <a class="mini" href="#board" aria-label="All six projects"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></a>
+    <span class="links"><a class="opt" href="#about">About</a><a class="opt" href="#contact">Contact</a><a href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></span>
+  </nav></header>
 
   <main id="main">
-    <section class="hero" id="top" data-theme="light">
-      <div class="stage" data-fig="word"><h1 data-word>Harigovind <span>Kuruvelil</span></h1></div>
+    <section class="hero" id="top">
+      <h1>Harigovind <span>Kuruvelil</span></h1>
       <div class="intro">
-        <p>Electrical engineering graduate, Western University. I work across signal processing, power electronics, embedded systems, and software, and I’m available to start now.</p>
+        <p>Electrical engineering graduate, Western University. Available to start now.</p>
         <p class="acts"><a class="btn" href="mailto:harigovind_31@yahoo.com">Email me</a><a class="btn line" href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></p>
-        <p class="fine">Iron filings lining up with a magnet. Touch the name to move it. <button type="button" class="text" data-pause>Pause</button></p>
       </div>
+      <p class="hint">Stomp a pedal to see that project.</p>
+      <ol class="board" id="board"><li style="--i:0"><a href="#hybrid-vr-audio"><span class="pedal"><img src="assets/pedal-1.webp" width="960" height="1440" alt="Spatial audio engine" draggable="false"><i class="led"></i></span></a></li><li style="--i:1"><a href="#spot-welder-power-supply"><span class="pedal"><img src="assets/pedal-2.webp" width="960" height="1440" alt="Spot welder supply" draggable="false"><i class="led"></i></span></a></li><li style="--i:2"><a href="#bldc-motor"><span class="pedal"><img src="assets/pedal-3.webp" width="960" height="1440" alt="Brushless motor" draggable="false"><i class="led"></i></span></a></li><li style="--i:3"><a href="#power-flow"><span class="pedal"><img src="assets/pedal-4.webp" width="960" height="1440" alt="Power flow" draggable="false"><i class="led"></i></span></a></li><li style="--i:4"><a href="#tof-tracking"><span class="pedal"><img src="assets/pedal-5.webp" width="960" height="1440" alt="Ball tracking" draggable="false"><i class="led"></i></span></a></li><li style="--i:5"><a href="#multi-sensor-monitoring"><span class="pedal"><img src="assets/pedal-6.webp" width="960" height="1440" alt="Sensor boards" draggable="false"><i class="led"></i></span></a></li></ol>
     </section>
-    <div class="work" id="work" data-theme="dark">
-      <section class="proj" id="hybrid-vr-audio" aria-labelledby="t1">
-        <div class="name"><h2 id="t1"><a href="projects/hybrid-vr-audio.html">Hybrid VR spatial audio engine</a></h2><p class="meta">Capstone, team of two, 2025–2026</p></div>
-        <div class="play" data-fig="wall"><div class="stage"></div><div class="ctl"></div><p class="fine">Waves drawn to show the idea. Levels use the textbook Kurze-Anderson barrier formula; our engine uses a cheaper geometric version.</p></div>
-        <div class="say"><p>Sound in VR that behaves properly around doors and walls. I trained and evaluated the model that refines early room reflections, wrote C++ runtime code in Unreal Engine 5 that reacts to scene geometry and listener position, and moved inference onto a worker thread so it couldn’t stall the audio callback.</p><dl class="figs">
+    <div class="bands">
+      <div class="patch" data-wave="guitar" aria-hidden="true"></div>
+      <section class="band b1" id="hybrid-vr-audio" aria-labelledby="t1">
+        <h2 id="t1"><a href="projects/hybrid-vr-audio.html">Hybrid VR spatial audio engine</a></h2>
+        <div class="toy-wrap"><div class="toy" data-toy="wall"></div><p class="fine">Levels use the textbook Kurze-Anderson barrier formula. Our engine uses a cheaper geometric version of the same idea.</p></div>
+        <div class="say"><p class="meta">Capstone, team of two, 2025–2026</p><p>Sound in VR that behaves properly around doors and walls. I trained and evaluated the model that refines early room reflections, wrote C++ runtime code in Unreal Engine 5 that reacts to scene geometry and listener position, and moved inference onto a worker thread so it couldn’t stall the audio callback.</p><dl class="figs">
                   <div><dt>mean standalone inference, TensorRT FP16</dt><dd>0.413 ms</dd></div>
                   <div><dt>C50 error on 1,000 held-out synthetic scenes</dt><dd>1.373 dB</dd></div>
                   <div><dt>paired room responses used for training</dt><dd>9,000</dd></div>
-                </dl><a class="go" href="projects/hybrid-vr-audio.html">Read the project</a><a class="pic" href="projects/hybrid-vr-audio.html" tabindex="-1" aria-hidden="true"><video data-loop muted loop playsinline preload="none" width="1280" height="528" poster="assets/loops/capstone-loop.jpg" aria-label="Clip of the VR test level"><source src="assets/loops/capstone-loop.mp4" type="video/mp4"></video></a></div>
+                </dl>
+          <a class="go" href="projects/hybrid-vr-audio.html">Read the project</a>
+          <div class="pic"><video data-loop muted loop playsinline preload="none" width="1280" height="528" poster="assets/loops/capstone-loop.jpg" aria-label="Clip of the VR test level"><source src="assets/loops/capstone-loop.mp4" type="video/mp4"></video></div></div>
       </section>
-      <section class="proj" id="spot-welder-power-supply" aria-labelledby="t2">
-        <div class="name"><h2 id="t2"><a href="projects/spot-welder-power-supply.html">Spot welder power supply</a></h2><p class="meta">Power electronics, team, 2025</p></div>
-        <div class="play" data-fig="weld"><div class="stage"></div><div class="ctl"></div><p class="fine">Timing here is illustrative, not our measurements.</p></div>
-        <div class="say"><p>An Arduino-controlled supply that switches high- and low-side MOSFETs through an IR2011 gate driver. I traced the switching and bootstrap faults with a scope and multimeter and found a supply-routing error in the gate-driver circuit. We then adjusted dead time and gate resistance and corrected the PWM timing.</p><a class="go" href="projects/spot-welder-power-supply.html">Read the project</a><a class="pic" href="projects/spot-welder-power-supply.html" tabindex="-1" aria-hidden="true"><img src="assets/img/scope.webp" width="1800" height="1350" alt="Oscilloscope showing the two gate-driver outputs as yellow and blue pulse trains" loading="lazy"></a></div>
+      <div class="patch" data-wave="low" aria-hidden="true"></div>
+      <section class="band b2" id="spot-welder-power-supply" aria-labelledby="t2">
+        <h2 id="t2"><a href="projects/spot-welder-power-supply.html">Spot welder power supply</a></h2>
+        <div class="toy-wrap"><div class="toy" data-toy="deadtime"></div><p class="fine">Timing and sparks here are illustrative, not our measurements.</p></div>
+        <div class="say"><p class="meta">Power electronics, team, 2025</p><p>An Arduino-controlled supply that switches high- and low-side MOSFETs through an IR2011 gate driver. I traced the switching and bootstrap faults with a scope and multimeter and found a supply-routing error in the gate-driver circuit. We then adjusted dead time and gate resistance and corrected the PWM timing.</p>
+          <a class="go" href="projects/spot-welder-power-supply.html">Read the project</a>
+          <div class="pic"><img src="assets/img/scope.webp" width="1800" height="1350" alt="Oscilloscope showing the two gate-driver outputs as yellow and blue pulse trains" loading="lazy"></div></div>
       </section>
-      <section class="proj" id="bldc-motor" aria-labelledby="t3">
-        <div class="name"><h2 id="t3"><a href="projects/bldc-motor.html">Radial-flux BLDC motor</a></h2><p class="meta">Electric machines, team, 2024</p></div>
-        <div class="play" data-fig="motor"><div class="stage"></div><div class="ctl"></div><p class="fine">Drawn to our 9-slot, 12-pole layout.</p></div>
-        <div class="say"><p>A three-phase, 9-slot/12-pole outrunner. I did the winding layout and material selection, wound and assembled the stator, and tracked down a continuity fault and a rotor-alignment problem. The prototype ran at high RPM during testing.</p><a class="go" href="projects/bldc-motor.html">Read the project</a><a class="pic" href="projects/bldc-motor.html" tabindex="-1" aria-hidden="true"><img src="assets/img/rotor.webp" width="1200" height="1600" alt="Hand holding the 3D-printed rotor with magnets around its inside edge" loading="lazy"></a></div>
+      <div class="patch" data-wave="gate" aria-hidden="true"></div>
+      <section class="band b3" id="bldc-motor" aria-labelledby="t3">
+        <h2 id="t3"><a href="projects/bldc-motor.html">Radial-flux BLDC motor</a></h2>
+        <div class="toy-wrap"><div class="toy" data-toy="motor"></div><p class="fine">Drawn to our 9-slot, 12-pole layout. The speeds are for show.</p></div>
+        <div class="say"><p class="meta">Electric machines, team, 2024</p><p>A three-phase, 9-slot/12-pole outrunner. I did the winding layout and material selection, wound and assembled the stator, and tracked down a continuity fault and a rotor-alignment problem. The prototype ran at high RPM during testing.</p>
+          <a class="go" href="projects/bldc-motor.html">Read the project</a>
+          <div class="pic"><img src="assets/img/rotor.webp" width="1200" height="1600" alt="Hand holding the 3D-printed rotor with magnets around its inside edge" loading="lazy"></div></div>
       </section>
-      <section class="proj" id="power-flow" aria-labelledby="t4">
-        <div class="name"><h2 id="t4"><a href="projects/power-flow.html">Power flow and voltage stability</a></h2><p class="meta">Power systems lab, 2025</p></div>
-        <div class="play" data-fig="grid"><div class="stage"></div><div class="ctl"></div><p class="fine">Real solved PowerWorld cases. The sag is exaggerated, but the share of filings falling off matches the real losses.</p></div>
-        <div class="say"><p>A PowerWorld model of a generator feeding an infinite bus over a 400&nbsp;kV line, stepped from 100 to 700&nbsp;MW. By the last step, losses were about 33&nbsp;MW and the generator had gone from absorbing 50&nbsp;Mvar to supplying 208&nbsp;Mvar.</p><a class="go" href="projects/power-flow.html">Read the project</a></div>
+      <div class="patch" data-wave="phase" aria-hidden="true"></div>
+      <section class="band b4" id="power-flow" aria-labelledby="t4">
+        <h2 id="t4"><a href="projects/power-flow.html">Power flow and voltage stability</a></h2>
+        <div class="toy-wrap"><div class="toy" data-toy="line"></div><p class="fine">Real solved PowerWorld cases. The sag is exaggerated so you can see it.</p></div>
+        <div class="say"><p class="meta">Power systems lab, 2025</p><p>A PowerWorld model of a generator feeding an infinite bus over a 400&nbsp;kV line, stepped from 100 to 700&nbsp;MW. By the last step, losses were about 33&nbsp;MW and the generator had gone from absorbing 50&nbsp;Mvar to supplying 208&nbsp;Mvar.</p>
+          <a class="go" href="projects/power-flow.html">Read the project</a>
+          </div>
       </section>
-      <section class="proj" id="tof-tracking" aria-labelledby="t5">
-        <div class="name"><h2 id="t5"><a href="projects/tof-tracking.html">Time-of-flight ball tracking</a></h2><p class="meta">Real-time embedded systems, 2026</p></div>
-        <div class="play" data-fig="ball"><div class="stage"></div><div class="ctl"></div><p class="fine">A simulation, not logged data from the lab.</p></div>
-        <div class="say"><p>Closed-loop height control for a ball in a tube, on an Arduino Due running uC/OS-II. A time-of-flight sensor measures the ball and a PID loop drives the fan with PWM. I raised the update rate from 5 to 20&nbsp;Hz and tuned the PID gains.</p><a class="go" href="projects/tof-tracking.html">Read the project</a><a class="pic" href="projects/tof-tracking.html" tabindex="-1" aria-hidden="true"><img src="assets/img/tof.webp" width="1800" height="1350" alt="Controller board with a blue LCD showing setpoint, distance, and duty cycle" loading="lazy"></a></div>
+      <div class="patch" data-wave="mains" aria-hidden="true"></div>
+      <section class="band b5" id="tof-tracking" aria-labelledby="t5">
+        <h2 id="t5"><a href="projects/tof-tracking.html">Time-of-flight ball tracking</a></h2>
+        <div class="toy-wrap"><div class="toy" data-toy="ball"></div><p class="fine">A simulation, not logged data from the lab.</p></div>
+        <div class="say"><p class="meta">Real-time embedded systems, 2026</p><p>Closed-loop height control for a ball in a tube, on an Arduino Due running uC/OS-II. A time-of-flight sensor measures the ball and a PID loop drives the fan with PWM. I raised the update rate from 5 to 20&nbsp;Hz and tuned the PID gains.</p>
+          <a class="go" href="projects/tof-tracking.html">Read the project</a>
+          <div class="pic"><img src="assets/img/tof.webp" width="1800" height="1350" alt="Controller board with a blue LCD showing setpoint, distance, and duty cycle" loading="lazy"></div></div>
       </section>
-      <section class="proj" id="multi-sensor-monitoring" aria-labelledby="t6">
-        <div class="name"><h2 id="t6"><a href="projects/multi-sensor-monitoring.html">Multi-sensor monitoring</a></h2><p class="meta">Two course projects, 2024–2025</p></div>
-        <div class="play" data-fig="board"><div class="stage"></div><div class="ctl"></div></div>
-        <div class="say"><p>An Arduino home monitor and a Cyclone V SoC system. The home monitor runs on a single-layer PCB designed in EAGLE, with RFID, environmental and gas sensors, a servo, and voice playback. I fixed grounding and pin-mapping problems on the PCB.</p><a class="go" href="projects/multi-sensor-monitoring.html">Read the project</a><a class="pic" href="projects/multi-sensor-monitoring.html" tabindex="-1" aria-hidden="true"><img src="assets/img/pcb-crop.webp" width="705" height="549" alt="Copper-coloured single-layer PCB with red and black jumper wires" loading="lazy"></a></div>
+      <div class="patch" data-wave="ring" aria-hidden="true"></div>
+      <section class="band b6" id="multi-sensor-monitoring" aria-labelledby="t6">
+        <h2 id="t6"><a href="projects/multi-sensor-monitoring.html">Multi-sensor monitoring</a></h2>
+        <div class="toy-wrap"><div class="toy" data-toy="wires"></div></div>
+        <div class="say"><p class="meta">Two course projects, 2024–2025</p><p>An Arduino home monitor and a Cyclone V SoC system. The home monitor runs on a single-layer PCB designed in EAGLE, with RFID, environmental and gas sensors, a servo, and voice playback. I fixed grounding and pin-mapping problems on the PCB.</p>
+          <a class="go" href="projects/multi-sensor-monitoring.html">Read the project</a>
+          <div class="pic"><img src="assets/img/pcb-crop.webp" width="705" height="549" alt="Copper-coloured single-layer PCB with red and black jumper wires" loading="lazy"></div></div>
       </section>
+      <div class="patch" data-wave="bits" data-to="edge" aria-hidden="true"></div>
     </div>
 
-    <section class="about" id="about" data-theme="light" aria-label="About me">
-      <div data-fig="strings"><div class="stage strings"></div><div class="ctl"><p class="fine">Six guitar strings. Swipe across them to strum.</p></div></div>
+    <section class="about" id="about" aria-label="About me">
       <p class="lead">I’m Hari. Music is what got me into electrical engineering. I wanted to understand the math that describes sound, and that turned into a love of signal processing. That artistic side still shapes how I work, in audio and well beyond it.</p>
+      <div class="play" data-toy="strings"></div>
       <figure><img src="assets/img/showcase.webp" width="2000" height="1308" alt="The two team members in suits beside the capstone demo: a desk with monitors, studio speakers, a VR headset, and a PC" loading="lazy"><figcaption>My capstone partner and me with the final demo at the capstone showcase, April 2026.</figcaption></figure>
       <div class="more"><p>Coming at the math from that side has been behind my best work, in my own projects and in my capstone, a real-time spatial audio engine for VR. It has spread well past audio since: most of my other projects ended up on a lab bench, from a motor I wound to a high-current MOSFET supply and an RTOS control loop.</p>
             <p>I’m looking for entry-level roles in power systems, embedded systems, IT, or software.</p>
@@ -81,9 +106,12 @@
     <section class="rows" id="skills" aria-labelledby="sk"><h2 id="sk">Skills</h2><div><div><h3>Power electronics</h3><p>MOSFET switching and gate drivers, op-amp signal conditioning, sensor circuits, schematic and PCB layout, electric machines, power flow analysis. <span>PowerWorld, PSCAD, Altium Designer, EAGLE, Micro-Cap.</span></p></div><div><h3>Embedded systems</h3><p>Arduino Due and Uno, Cyclone V SoC (ARM Cortex-A9), GPIO, timers, interrupts, PWM, ADC, UART, SPI, I²C, state machines, uC/OS-II. <span>Quartus.</span></p></div><div><h3>Software</h3><p>C and C++, Python, MATLAB, Java, Bash, Unreal Engine 5. <span>Git, Visual Studio, Linux.</span></p></div><div><h3>Bench work</h3><p>Oscilloscopes, multimeters, function generators, electronic loads, soldering and wiring, PCB rework.</p></div></div></section>
     <section class="rows" id="experience" aria-labelledby="xp"><h2 id="xp">Experience</h2><div><article><h3>Student Border Services Officer</h3><p class="meta">Canada Border Services Agency, Mississauga<br>May 2023 – present</p><p>I conduct inspections, review travel and immigration documents, and use government systems to process travellers and flag cases that need further examination. The work depends on accurate records, careful handling of sensitive information, and clear reporting to senior officers and partner agencies.</p></article><article><h3>BESc, Electrical Engineering</h3><p class="meta">Western University, London, Ontario<br>Sept 2021 – Dec 2026</p><p>Relevant courses: real-time embedded systems, microprocessors, power electronics, electric machines, control systems, communication electronics, signal processing, and VLSI.</p></article></div></section>
   </main>
-  <section class="contact" id="contact" data-theme="dark" aria-labelledby="ct">
-    <div class="stage" data-fig="word" data-tone="dark"><h2 id="ct" data-word>Say hi</h2></div>
-    <div class="intro"><p>If you’re hiring for power systems, embedded, IT, or software roles, I’d like to hear from you. I can start right away.</p>
+
+  <div class="patch" data-wave="guitar" data-from="edge" aria-hidden="true"></div>
+  <section class="contact" id="contact" aria-labelledby="ct">
+    <div class="speaker" aria-hidden="true"></div>
+    <div class="panel"><h2 id="ct">Say hi</h2>
+    <p>If you’re hiring for power systems, embedded, IT, or software roles, I’d like to hear from you. I can start right away.</p>
     <p class="acts"><a class="btn" href="mailto:harigovind_31@yahoo.com">harigovind_31@yahoo.com</a><a class="btn line" href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a></p></div>
     <footer><span>© 2026 Harigovind Kuruvelil</span><a href="https://github.com/harikuruvelil">GitHub</a><a href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer>
   </section>
