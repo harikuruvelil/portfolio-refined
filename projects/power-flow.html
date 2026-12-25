@@ -13,13 +13,15 @@
   <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-player.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/disc.svg">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=6">
-  <script src="../player.js?v=6" defer></script>
-  <script src="../main.js?v=6" defer></script>
-  <script src="../flow.js?v=6" defer></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <script src="../player.js?v=7" defer></script>
+  <script src="../main.js?v=7" defer></script>
+  <script src="../flow.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +32,7 @@
   </nav></header>
 
   <main id="main">
-    <header class="p-head b4"><h1>Power flow and voltage stability</h1><span class="unit u-power"><img src="../assets/part-power.webp" width="726" height="363" alt="" draggable="false"></span><p class="p-lead">A PowerWorld study of how a simple transmission system responds as one generator pushes more and more power into it.</p><dl class="facts">
+    <header class="p-head b4"><h1>Power flow and voltage stability</h1><p class="role"><span class="unit u-power"><img src="../assets/part-power.webp" width="726" height="363" alt="" draggable="false"></span><span>In the player, this is the power supply.</span></p><p class="p-lead">A PowerWorld study of how a simple transmission system responds as one generator pushes more and more power into it.</p><dl class="facts">
             <div><dt>When</dt><dd>2025</dd></div>
             <div><dt>Team</dt><dd>With a lab partner</dd></div>
             <div><dt>Course</dt><dd>ECE 4464, power systems</dd></div>
@@ -50,7 +52,7 @@
             </div>
             <div class="trio" id="trio"></div>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Results table"><table>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Results table"><table class="tight">
 <caption>Bus results at each operating point</caption>
 <thead><tr><th scope="col">Generator output</th><th scope="col">Bus 2 voltage</th><th scope="col">Generator angle</th><th scope="col">Bus 2 angle</th><th scope="col">Generator Q</th><th scope="col">Losses</th></tr></thead>
 <tbody><tr><td>100 MW</td><td>1.026 p.u.</td><td>6.0°</td><td>3.2°</td><td>−50 Mvar</td><td>0.9 MW</td></tr><tr><td>200 MW</td><td>1.025 p.u.</td><td>12.2°</td><td>6.5°</td><td>−40 Mvar</td><td>2.7 MW</td></tr><tr><td>300 MW</td><td>1.020 p.u.</td><td>18.4°</td><td>10.0°</td><td>−18 Mvar</td><td>5.6 MW</td></tr><tr><td>400 MW</td><td>1.012 p.u.</td><td>24.9°</td><td>13.5°</td><td>15 Mvar</td><td>9.9 MW</td></tr><tr><td>500 MW</td><td>1.001 p.u.</td><td>31.7°</td><td>17.2°</td><td>62 Mvar</td><td>15.7 MW</td></tr><tr><td>600 MW</td><td>0.984 p.u.</td><td>38.9°</td><td>21.2°</td><td>125 Mvar</td><td>23.2 MW</td></tr><tr><td>700 MW</td><td>0.962 p.u.</td><td>46.9°</td><td>25.6°</td><td>208 Mvar</td><td>33.0 MW</td></tr></tbody>

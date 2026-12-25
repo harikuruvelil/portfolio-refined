@@ -87,6 +87,7 @@
   };
 
   /* ---------- a drawing surface, 360 units wide ---------- */
+  const fine = s => Math.min(1, 1.25 / s.unit); // keeps labels near body size when a figure is drawn large
   const FONT = '"Mona Sans", system-ui, sans-serif', MONO = 'ui-monospace, Menlo, Consolas, monospace';
   const stage = (root, h, label, paint) => {
     root.innerHTML = `<div class="stage" style="--r:${360 / h}"><canvas role="img" aria-label="${label}"></canvas></div><div class="ctl"></div><p data-say aria-live="polite"></p>`;
@@ -154,7 +155,7 @@
         if (good) { glow(g, 156, 94, 46, hot); glow(g, 204, 94, 46, hot); }
         g.translate(0, Y0); const d = D * PX, w = W * PX, over = Math.max(0, W - D) * PX, curve = (x, y, h) => { for (let k = 1; k <= 14; k++) g.lineTo(x + w * k / 14, y + h * (k / 14) ** 1.7); };
         if (over > 0.5) { g.globalAlpha = good || t < 0 ? 0.92 : 0.45 + 0.55 * hot; for (const x of [a, b]) slab(g, x + d, 26, over, 174, 5, C.a); g.globalAlpha = 1; if (!good) for (const x of [a, b]) glow(g, x + d + over / 2, 113, 78, hot); }
-        word(g, 'High-side MOSFET', 0, 16, 15, C.t); word(g, 'Low-side MOSFET', 0, 132, 15, C.t); pen(g, C.t, 5);
+        word(g, 'High side', 0, 15, 15.5 * fine(s), C.t); word(g, 'Low side', 0, 131, 15.5 * fine(s), C.t); pen(g, C.t, 5);
         g.beginPath(); g.moveTo(3, 84); g.lineTo(18, 84); g.lineTo(18, 26); g.lineTo(a, 26); curve(a, 26, 58); g.lineTo(b + d, 84); g.lineTo(b + d, 26); g.lineTo(357, 26); g.stroke();
         g.beginPath(); g.moveTo(3, 142); g.lineTo(12, 142); g.lineTo(20, 200); g.lineTo(a + d, 200); g.lineTo(a + d, 142); g.lineTo(b, 142); curve(b, 142, 58); g.lineTo(357, 200); g.stroke(); g.restore();
         for (const p of sparks) { g.globalAlpha = clamp(p.life * 3, 0, 1); pen(g, C.a, 3.2 * clamp(p.life * 2.5, 0.25, 1)); path(g, [p.x, p.y], [p.x - p.vx * 0.035, p.y - p.vy * 0.035]); } g.globalAlpha = 1;
@@ -209,7 +210,7 @@
       const WIN = [[307, 176], [317, 176], [307, 190], [317, 190], [307, 204], [317, 204], [307, 218], [336, 200], [347, 200], [336, 214], [347, 214], [336, 228], [347, 228], [317, 218]], G = 126, lit = WIN.map(() => 1), puffs = [...Array(15)].map((_, n) => [n / 15, 0.33 + 0.6 * ((n * 0.618) % 1)]);
       let i = 6, on = true, y = 0, vy = 0, mw = 700, ls = 33, ph = 0, sp = 0; const at = x => { const k = clamp((x - 72) / 216, 0, 1); return G + 4 * y * k * (1 - k); };
       const s = stage(root, 252, 'Transmission line from a generator to a town, whose height shows voltage along its length', (g, C) => {
-        pen(g, C.t, 4); path(g, [2, 246], [358, 246]); g.setLineDash([2, 8]); pen(g, C.t, 2.5); path(g, [72, G], [288, G]); g.setLineDash([]); word(g, '1.0 p.u.', 82, G - 9, 14, C.t);
+        pen(g, C.t, 4); path(g, [2, 246], [358, 246]); g.setLineDash([2, 8]); pen(g, C.t, 2.5); path(g, [72, G], [288, G]); g.setLineDash([]); word(g, '1.0 p.u.', 82, G - 9, 14.5 * fine(s), C.t);
         for (const [x, t] of [[72, G], [180, G + y], [288, G]]) { pen(g, C.t, 4); path(g, [x, t], [x, 244]); path(g, [x - 13, t + 16], [x + 13, t + 16]); path(g, [x - 10, 244], [x, t + 42], [x + 10, 244]); }
         const wire = () => { g.beginPath(); g.moveTo(58, G); g.lineTo(72, G); g.quadraticCurveTo(180, G + 2 * y, 288, G); g.lineTo(314, G); g.lineTo(314, 168); g.stroke(); }; pen(g, C.t, 3 + mw / 80); wire(); if (mw > 4) { pen(g, C.a, 1 + mw / 170); g.setLineDash([4, 22]); g.lineDashOffset = -ph; wire(); g.setLineDash([]); }
         pen(g, C.a, 3.6); for (const [k, u] of puffs) { const f = Math.sin(Math.PI * k) * clamp(ls / 33, 0, 1); if (f < 0.03) continue; g.globalAlpha = f; const x = 72 + 216 * u, b = at(x) - 12 - k * 30; g.beginPath(); for (let q = 0; q <= 12; q += 2) g.lineTo(x + 3.2 * Math.sin(q * 0.5 + k * 9 + u * 40), b - q); g.stroke(); } g.globalAlpha = 1;
@@ -230,11 +231,11 @@
       const Y = h => 268 - h * 224, N = 184, h = Array(N).fill(0.3), tg = Array(N).fill(0.3); let x = 0.3, v = 0, a = 0, u = 0, I = 0, was = 0.3, sp = 0.3, show = 0.3, Ts = 0.05, wait = 0, clock = 0, left = 0, auto = 1.2, mine = false, spin = 0, gust = 0, on = true, air = 0, wind = 1, squash = 0, sq = 0, skip = false;
       const s = stage(root, 324, 'A ball held up by a fan in a tube, with a plot of its height', (g, C) => {
         for (let n = 0; n < 15; n++) { const k = (n * 0.618 + air * (0.8 + (n % 3) * 0.22)) % 1, px = 27 + (n * 37) % 59; g.globalAlpha = Math.sin(Math.PI * k) * 0.75 * wind; pen(g, C.d, 4.6); path(g, [px, 292 - k * 270], [px, 292 - k * 270 - 7 - 16 * wind]); } g.globalAlpha = 1;
-        pen(g, C.t, 6); path(g, [14, 10], [14, 304]); path(g, [98, 10], [98, 304]); for (let b = 0; b < 4; b++) { const q = spin + b * T / 4; pen(g, C.t, 6 + 1.6 * Math.sin(q)); path(g, [56, 306], [56 + 34 * Math.cos(q), 306 + 4 * Math.sin(q)]); }
+        pen(g, C.t, 6); path(g, [14, 10], [14, 304]); path(g, [98, 10], [98, 304]); g.fillStyle = C.t; g.globalAlpha = 0.3 * wind; g.beginPath(); g.ellipse(56, 304, 35, 4.5, 0, 0, T); g.fill(); g.globalAlpha = 1; for (let b = 0; b < 3; b++) { const e = 34 * Math.cos(spin + b * T / 3); slab(g, Math.min(56, 56 + e), 301.4, Math.abs(e), 5.2, Math.min(2.6, Math.abs(e) / 2), C.t); } slab(g, 47, 298, 18, 18, 5, C.t);
         const k = clamp(Math.abs(v) * 0.14, 0, 0.17) - squash; g.save(); g.translate(56, Y(x) + Math.max(0, squash) * 33); g.scale(1 - k, 1 + k); dot(g, 0, 0, 33, C.a); pen(g, C.c, 5); g.beginPath(); g.arc(0, 0, 21.5, 3.6, 4.35); g.stroke(); g.restore();
         const off = left / 0.0333, px = i => 166 + i - off; pen(g, C.t, 4); g.globalAlpha = 0.75; g.setLineDash([1, 8]); g.lineDashOffset = off + clock % 9; g.beginPath(); tg.forEach((q, i) => g.lineTo(px(i), Y(q))); g.lineTo(166 + N, Y(sp)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
         g.save(); g.beginPath(); g.rect(163, 0, 200, 324); g.clip(); pen(g, C.a, 5); g.beginPath(); h.forEach((q, i) => g.lineTo(px(i), Y(q))); g.lineTo(166 + N, Y(x)); g.stroke(); g.restore(); dot(g, 350, Y(x), 8, C.a);
-        g.fillStyle = C.t; const m = Y(show); g.beginPath(); g.moveTo(106, m); g.lineTo(122, m - 14); g.lineTo(146, m - 14); g.quadraticCurveTo(151, m - 14, 151, m - 9); g.lineTo(151, m + 9); g.quadraticCurveTo(151, m + 14, 146, m + 14); g.lineTo(122, m + 14); g.closePath(); g.fill(); word(g, 'height over the last few seconds', 166, 320, 12.5, C.t);
+        g.fillStyle = C.t; const m = Y(show); g.beginPath(); g.moveTo(106, m); g.lineTo(122, m - 14); g.lineTo(146, m - 14); g.quadraticCurveTo(151, m - 14, 151, m - 9); g.lineTo(151, m + 9); g.quadraticCurveTo(151, m + 14, 146, m + 14); g.lineTo(122, m + 14); g.closePath(); g.fill(); word(g, 'Height, last 6 seconds', 166, 316, 14.5 * fine(s), C.t);
       });
       const step = dt => {
         if ((wait -= dt) <= 0) { const e = sp - x; I = clamp(I + e * Ts * 0.3, -1, 1); u = clamp(2.6 * e + I - (x - was) / Ts, -1, 1.2); was = x; wait += Ts; } if (!on) { u = -1; I = 0; }

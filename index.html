@@ -13,12 +13,14 @@
   <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-player.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/disc.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="player.js?v=6" defer></script>
-  <script src="main.js?v=6" defer></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="player.js?v=7" defer></script>
+  <script src="main.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,9 +40,9 @@
       </div>
       <div class="deck" id="player">
         <div class="lay l-lid" style="z-index:10" data-c="-0.550"><span class="bit" style="--x:-1.2325;--y:-1.2109;--w:2.4650;--h:1.3225"><img src="assets/cd-lid.webp" width="986" height="529" alt="" draggable="false"></span></div>
-        <i class="gap" style="--g:0.503"></i>
-        <div class="lay l-disc" style="z-index:9" data-c="-0.491"><span class="bit platter" style="--x:-1.0000;--y:-0.9910;--w:2.0000;--h:1.0000"><img src="assets/disc.webp" width="1000" height="1000" alt="" draggable="false"><img class="print" src="assets/disc-print.webp" width="1000" height="1000" alt="" draggable="false"></span></div>
-        <i class="gap" style="--g:0.502"></i>
+        <i class="gap" style="--g:0.485"></i>
+        <div class="lay l-disc" style="z-index:9" data-c="-0.474"><span class="bit platter" style="--x:-1.0000;--y:-0.9737;--w:2.0000;--h:1.0000"><img src="assets/disc.webp" width="1000" height="1000" alt="" draggable="false"><img class="print" src="assets/disc-print.webp" width="1000" height="1000" alt="" draggable="false"></span></div>
+        <i class="gap" style="--g:0.519"></i>
         <div class="lay l-case" style="z-index:8" data-c="-0.294"><span class="bit" style="--x:-1.2575;--y:-1.1128;--w:2.5150;--h:1.6375"><img src="assets/cd-case.webp" width="1006" height="655" alt="" draggable="false"><span class="lcd" style="left:14.61%;top:75.82%;width:34.19%;height:6.11%" aria-hidden="true">PRESS PLAY</span><button class="go-play" type="button" data-play aria-pressed="false" aria-label="Play the music" style="left:79.13%;top:69.94%;width:12.52%;height:13.13%"><img src="assets/cd-cap.webp" width="126" height="86" alt="" draggable="false"></button></span></div>
         <i class="gap" style="--g:0.909"></i>
         <div class="lay l-lens" style="z-index:7" data-c="0.023"><a class="bit" href="#tof-tracking" style="--x:-0.8075;--y:-0.2241;--w:1.6150;--h:0.4950"><img src="assets/cd-lens.webp" width="646" height="198" alt="" draggable="false"><span class="tag"><strong>Ball tracking</strong>Laser lens</span></a></div>
@@ -122,8 +124,8 @@
             <p>Alongside school, I’ve worked as a Student Border Services Officer with the Canada Border Services Agency since 2023, a job built on accuracy, judgement, and clear reporting to senior officers and partner agencies.</p>
             </div>
     </section>
-    <section class="rows" id="skills" aria-labelledby="sk"><h2 id="sk">Skills</h2><div><div><h3>Power electronics</h3><p>MOSFET switching and gate drivers, op-amp signal conditioning, sensor circuits, schematic and PCB layout, electric machines, power flow analysis. <span>PowerWorld, PSCAD, Altium Designer, EAGLE, Micro-Cap.</span></p></div><div><h3>Embedded systems</h3><p>Arduino Due and Uno, Cyclone V SoC (ARM Cortex-A9), GPIO, timers, interrupts, PWM, ADC, UART, SPI, I²C, state machines, uC/OS-II. <span>Quartus.</span></p></div><div><h3>Software</h3><p>C and C++, Python, MATLAB, Java, Bash, Unreal Engine 5. <span>Git, Visual Studio, Linux.</span></p></div><div><h3>Bench work</h3><p>Oscilloscopes, multimeters, function generators, electronic loads, soldering and wiring, PCB rework.</p></div></div></section>
-    <section class="rows" id="experience" aria-labelledby="xp"><h2 id="xp">Experience</h2><div><article><h3>Student Border Services Officer</h3><p class="meta">Canada Border Services Agency, Mississauga<br>May 2023 – present</p><p>I conduct inspections, review travel and immigration documents, and use government systems to process travellers and flag cases that need further examination. The work depends on accurate records, careful handling of sensitive information, and clear reporting to senior officers and partner agencies.</p></article><article><h3>BESc, Electrical Engineering</h3><p class="meta">Western University, London, Ontario<br>Sept 2021 – Dec 2026</p><p>Relevant courses: real-time embedded systems, microprocessors, power electronics, electric machines, control systems, communication electronics, signal processing, and VLSI.</p></article></div></section>
+    <section class="rows" id="skills" aria-labelledby="sk"><h2 id="sk">Skills</h2><div><div class="full-row"><h3>Power systems and protection</h3><p>Load flow and short-circuit studies, fault analysis, voltage stability, overcurrent and distance relay settings, relay testing. <span>PSS SINCAL, PowerWorld, PSCAD, AcSELerator QuickSet, SynchroWAVe Event, SEL-351 and <i class="nb">SEL-311C</i> relays.</span></p></div><div><h3>Power electronics</h3><p>MOSFET switching and gate drivers, <i class="nb">op-amp</i> signal conditioning, sensor circuits, schematic and PCB layout, electric machines. <span>Altium Designer, EAGLE, LTspice, Micro-Cap.</span></p></div><div><h3>Embedded systems</h3><p>Arduino Due and Uno, Cyclone V SoC (ARM Cortex-A9), GPIO, timers, interrupts, PWM, ADC, UART, SPI, I²C, state machines, uC/OS-II. <span>Quartus.</span></p></div><div><h3>Software</h3><p>C and C++, Python, MATLAB/Simulink, Java, Bash, Unreal Engine 5. <span>Git, Visual Studio, Linux.</span></p></div><div><h3>Bench work</h3><p>Oscilloscopes, multimeters, function generators, electronic loads, soldering and wiring, PCB rework.</p></div></div></section>
+    <section class="rows" id="experience" aria-labelledby="xp"><h2 id="xp">Experience</h2><div><article><h3>Student Border Services Officer</h3><p class="meta">Canada Border Services Agency, Mississauga<br>May 2023 – present</p><p>I conduct inspections, review travel and immigration documents, and use government systems to process travellers and flag cases that need further examination. The work depends on accurate records, careful handling of sensitive information, and clear reporting to senior officers and partner agencies.</p></article><article><h3>Director, UWO Music Production Club</h3><p class="meta">Western University, London, Ontario<br>Nov 2023 – May 2025</p><p>I co-organized student projects, technical sessions, and workshops with the club’s executive team.</p></article><article><h3>BESc, Electrical Engineering</h3><p class="meta">Western University, London, Ontario<br>Sept 2021 – Dec 2026</p><p>Relevant courses: electric power systems, power system protection, real-time embedded systems, microprocessors, power electronics, electric machines, control systems, communication electronics, signal processing, and VLSI.</p></article></div></section>
   </main>
 
   <section class="contact" id="contact" aria-labelledby="ct">

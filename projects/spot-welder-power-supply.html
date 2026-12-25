@@ -13,12 +13,14 @@
   <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-player.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/disc.svg">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=6">
-  <script src="../player.js?v=6" defer></script>
-  <script src="../main.js?v=6" defer></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <script src="../player.js?v=7" defer></script>
+  <script src="../main.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,11 +31,11 @@
   </nav></header>
 
   <main id="main">
-    <header class="p-head b2"><h1>Spot welder power supply</h1><span class="unit u-amp"><img src="../assets/part-amp.webp" width="595" height="311" alt="" draggable="false"></span><p class="p-lead">A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.</p><dl class="facts">
+    <header class="p-head b2"><h1>Spot welder power supply</h1><p class="role"><span class="unit u-amp"><img src="../assets/part-amp.webp" width="595" height="311" alt="" draggable="false"></span><span>In the player, this is the amplifier. Class D amps switch MOSFETs with PWM, the way this supply does.</span></p><p class="p-lead">A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.</p><dl class="facts">
             <div><dt>When</dt><dd>Jan – May 2025</dd></div>
             <div><dt>Team</dt><dd>Course team project</dd></div>
             <div><dt>My part</dt><dd>Bench debugging of the gate driver, bootstrap supply, and switching</dd></div>
-            <div><dt>Tools</dt><dd>Arduino, IR2011 gate driver, MOSFETs, op-amps, oscilloscope</dd></div>
+            <div><dt>Tools</dt><dd>Arduino, IR2011 gate driver, MOSFETs, <i class="nb">op-amps</i>, oscilloscope</dd></div>
           </dl></header>
     <div class="paper" style="--acc:#c93a1c"><div class="wrap">
       <figure class="p-hero sheet"><a class="full" href="../assets/spot-welder-schematic.png" title="Open full size"><img src="../assets/img/schematic.webp" width="1800" height="1142" alt="Circuit diagram with the Arduino, IR2011 gate driver, high-side and low-side MOSFETs, and op-amp sensing stages"></a><figcaption>The circuit: Arduino control, gate driver, MOSFETs, and sensing. Tap or click to open full size.</figcaption></figure>
@@ -41,7 +43,7 @@
         <article class="prose">
           <h2 id="design">Design</h2>
           <p>The Arduino generates phase-correct PWM for the gate driver, which switches the high- and low-side MOSFETs. Potentiometers set the weld duration and current level. Op-amp stages condition the current and tip-voltage signals for the Arduino’s ADC, and the software shows readings on an LCD and logs them to an SD card.</p>
-          <p>The 100&nbsp;A figure was the design target. We did not measure it on the finished prototype.</p>
+          <p>The design target was 100&nbsp;A. We did not measure the current on the finished prototype.</p>
           <h2 id="debugging">Debugging</h2>
           <p>Most of my time on this project went into bench debugging with the oscilloscope and multimeter. The main problems we found and fixed:</p>
           <ul><li>The high-side MOSFET wouldn’t turn on. Its supply wasn’t connected and a capacitor was missing its ground, so the bootstrap capacitor never charged. Rewiring the supply and grounding the capacitor fixed it.</li><li>The two MOSFETs were sometimes on at the same time. We added dead time in the PWM code, shortened the high-current paths, and cleaned up the soldering and wire lengths.</li><li>The low-side MOSFET was slow to turn off. Shorter leads and 1&nbsp;Ω gate resistors in place of the original 10&nbsp;Ω sped it up.</li><li>The PWM timing was wrong. We corrected it in the code and checked it again on the scope.</li></ul>

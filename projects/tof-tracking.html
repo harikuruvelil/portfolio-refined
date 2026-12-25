@@ -13,12 +13,14 @@
   <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-refined/assets/share-player.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/disc.svg">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=6">
-  <script src="../player.js?v=6" defer></script>
-  <script src="../main.js?v=6" defer></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <script src="../player.js?v=7" defer></script>
+  <script src="../main.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,11 +31,11 @@
   </nav></header>
 
   <main id="main">
-    <header class="p-head b5"><h1>Time-of-flight ball tracking</h1><span class="unit u-lens"><img src="../assets/part-lens.webp" width="735" height="218" alt="" draggable="false"></span><p class="p-lead">Ball-height control on an Arduino Due running uC/OS-II. A time-of-flight sensor measures where the ball is, and a PID loop sets the fan speed to hold it at the requested height.</p><dl class="facts">
+    <header class="p-head b5"><h1>Time-of-flight ball tracking</h1><p class="role"><span class="unit u-lens"><img src="../assets/part-lens.webp" width="735" height="218" alt="" draggable="false"></span><span>In the player, this is the lens. Feedback keeps it focused on the disc, the way this loop holds the ball.</span></p><p class="p-lead">Ball-height control on an Arduino Due running uC/OS-II. A time-of-flight sensor measures where the ball is, and a PID loop sets the fan speed to hold it at the requested height.</p><dl class="facts">
             <div><dt>When</dt><dd>2026</dd></div>
-            <div><dt>Course</dt><dd>ECE 4460, real-time embedded systems</dd></div>
+            <div><dt>Course</dt><dd>ECE 4460, <i class="nb">real-time</i> embedded systems</dd></div>
             <div><dt>My part</dt><dd>Faster update rate, PID tuning, hardware debugging</dd></div>
-            <div><dt>Tools</dt><dd>Arduino Due, uC/OS-II, time-of-flight sensor, PWM fan</dd></div>
+            <div><dt>Tools</dt><dd>Arduino Due, uC/<i class="nb">OS-II</i>, <i class="nb">time-of-flight</i> sensor, PWM fan</dd></div>
           </dl></header>
     <div class="paper" style="--acc:#c21e5b"><div class="wrap">
       <figure class="p-hero crop"><img src="../assets/img/tof.webp" width="1800" height="1350" alt="Controller board with a blue character LCD showing setpoint, distance, and duty cycle, and slide potentiometers below"><figcaption>The controller during testing. The LCD shows the setpoint (Ref), the time-of-flight reading in millimetres, and the fan duty cycle. The sliders below are the height and PID controls.</figcaption></figure>
