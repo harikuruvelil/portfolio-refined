@@ -1,10 +1,12 @@
-# Portfolio, refined
+# Portfolio, iron filings
 
-An adjusted version of harikuruvelil.github.io that keeps its original look: https://harikuruvelil.github.io/portfolio-refined/
+https://harikuruvelil.github.io/portfolio-refined/
+
+One swarm of iron filings draws every figure on the site and flies from one to the next as you scroll.
 
 Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html` and `projects/`: the pages
-- `styles.css`: all styling; the colours are at the top
-- `field.js`: iron filings lining up with a magnetic dipole
-- `flow.js`: the interactive power-flow figure; its data is at the top
+- `styles.css`: all styling; light and dark colours are at the top
+- `filings.js`: the swarm and its figures (name, sound waves, sparks, motor, power line, ball, circuit board, guitar strings), drawn with WebGL2
+- `flow.js`: the power-flow figure on its project page; its data is at the top

@@ -25,7 +25,7 @@
     const L = 38, R = W - 14, T = 10, B = H - 24;
     const x = k => L + k * (R - L) / 6, y = v => T + (c.hi - v) / (c.hi - c.lo) * (B - T);
     svg.innerHTML =
-      c.ticks.map(t => `<line x1="${L}" x2="${R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === c.base ? '#9a9ea6' : '#e6e6e1'}"/><text x="${L - 8}" y="${y(t) + 4.5}" text-anchor="end">${c.tick(t)}</text>`).join('') +
+      c.ticks.map(t => `<line x1="${L}" x2="${R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === c.base ? '#8b9099' : '#dcdfe4'}"/><text x="${L - 8}" y="${y(t) + 4.5}" text-anchor="end">${c.tick(t)}</text>`).join('') +
       [0, 3, 6].map(k => `<text x="${x(k)}" y="${H - 4}" text-anchor="${k === 6 ? 'end' : k ? 'middle' : 'start'}">${D[k][0]}${k === 6 ? ' MW' : ''}</text>`).join('') +
       `<line x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${B}" stroke="#3159f5" stroke-opacity=".35"/>` +
       `<polyline points="${D.map((d, k) => x(k) + ',' + y(d[c.col])).join(' ')}" fill="none" stroke="#3159f5" stroke-width="2" stroke-linejoin="round"/>` +
